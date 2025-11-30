@@ -73,33 +73,33 @@ export const useProfile = () => {
   };
 
   // Create new profile
-  const createProfile = async (profileData) => {
-    loading.value = true;
-    error.value = null;
-    try {
-      const user = await account.get();
+  // const createProfile = async (profileData) => {
+  //   loading.value = true;
+  //   error.value = null;
+  //   try {
+  //     const user = await account.get();
 
-      const newProfile = await databases.createDocument(
-        DATABASE_ID,
-        TABLES.PROFILES,
-        ID.unique(),
-        {
-          name: profileData.name || user.name || "",
-          bio: profileData.bio || "",
-          image: profileData.image || null,
-        }
-      );
+  //     const newProfile = await databases.createDocument(
+  //       DATABASE_ID,
+  //       TABLES.PROFILES,
+  //       ID.unique(),
+  //       {
+  //         name: profileData.name || user.name || "",
+  //         bio: profileData.bio || "",
+  //         image: profileData.image || null,
+  //       }
+  //     );
 
-      profile.value = newProfile;
-      return newProfile;
-    } catch (err) {
-      error.value = err.message;
-      console.error("Error creating profile:", err);
-      throw err;
-    } finally {
-      loading.value = false;
-    }
-  };
+  //     profile.value = newProfile;
+  //     return newProfile;
+  //   } catch (err) {
+  //     error.value = err.message;
+  //     console.error("Error creating profile:", err);
+  //     throw err;
+  //   } finally {
+  //     loading.value = false;
+  //   }
+  // };
 
   // Update profile
   const updateProfile = async (updates) => {
@@ -192,7 +192,7 @@ export const useProfile = () => {
     loading,
     error,
     fetchProfile,
-    createProfile,
+    // createProfile,
     updateProfile,
     updateProfileImage,
     updateProfileName,

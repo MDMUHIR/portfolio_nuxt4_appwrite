@@ -1,18 +1,11 @@
 export default defineNuxtPlugin(async (nuxtApp) => {
-  const { checkAuth, isAuthenticated } = useAuth();
+  // Initialize auth when app loads
+  const { initializeAuth } = useAuth();
 
-  // Check authentication status on app load
-  // Only run on client side
-  if (process.client) {
-    try {
-      await checkAuth();
-      if (isAuthenticated.value) {
-        console.log("Auth check completed. User authenticated: true");
-      } else {
-        console.log("Auth check completed. User authenticated: false");
-      }
-    } catch (err) {
-      console.log("Auth check error:", err?.message || err);
-    }
+  try {
+    await initializeAuth();
+    console.log("[AUTH PLUGIN] Authentication initialized");
+  } catch (err) {
+    console.error("[AUTH PLUGIN] Failed to initialize authentication:", err);
   }
 });

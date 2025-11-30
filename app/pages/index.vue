@@ -15,24 +15,24 @@ onMounted(() => {
   <div
     class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"
   >
-    <pre>{{ profile }}</pre>
+    <!-- <pre>{{ profile }}</pre> -->
     <!-- Hero Section -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <!-- Content -->
         <div class="space-y-6">
-          <h1>{{ profile.name }}</h1>
+          <!-- <h1>{{ profile.name }}</h1> -->
           <h1 class="text-5xl md:text-6xl font-bold text-white leading-tight">
             Hi, I'm a
             <span
               class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500"
             >
-              Full-Stack Developer
+              Front-end & AI Agent Developer
             </span>
           </h1>
-          <p class="text-xl text-slate-300 leading-relaxed">
-            I craft beautiful, functional, and user-centric web experiences.
-            Specializing in Vue, Nuxt, and modern web technologies.
+          <p class="text-xl text-slate-300 leading-relaxed"> {{ profile.bio }}
+            <!-- I craft beautiful, functional, and user-centric web experiences.
+            Specializing in Vue, Nuxt, and modern web technologies. -->
           </p>
           <div class="flex flex-wrap gap-4 pt-6">
             <NuxtLink
